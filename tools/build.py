@@ -233,7 +233,7 @@ def quote(block, counter):
 
 def gallery(figs, images):
     n = len(figs)
-    cls = "one" if n == 1 else ""
+    cls = "one" if n == 1 else ("odd" if n % 2 else "")
     items = []
     for alt, src, cap in figs:
         images.append(src)
