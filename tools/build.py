@@ -23,7 +23,7 @@ VERSION = str(int(time.time()))
 BIG_IMAGE = 700_000  # bytes; larger photos are shrunk for phones
 
 KEYS = {"title", "series", "subtitle", "passage", "date", "hero", "slug", "description",
-        "background", "accent"}
+        "background", "accent", "look"}
 
 
 # ---------------------------------------------------------------- parsing
@@ -321,7 +321,8 @@ def build_page(folder):
     title = meta.get("title", folder.name)
     passage = meta.get("passage", "")
     hero = renamed.get(meta.get("hero", ""), meta.get("hero", ""))
-    bg = meta.get("background", "#12231d")
+    look = meta.get("look", "")
+    bg = meta.get("background") or {"christmas": "#0c1712"}.get(look, "#12231d")
     theme = f"--bg:{bg};" + (f"--accent:{meta['accent']};" if meta.get("accent") else "")
     series_block = ""
     if meta.get("series"):
@@ -350,7 +351,7 @@ def build_page(folder):
         "hero_img": f'<img class="hero-img" src="{esc(hero)}" alt="" fetchpriority="high">' if hero else "",
         "hero_class": "" if hero else " no-img",
         "og_image": f'<meta property="og:image" content="{esc(abs_hero)}">' if abs_hero else "",
-        "series_block": series_block, "how": how, "body": body_html,
+        "look": esc(look), "series_block": series_block, "how": how, "body": body_html,
         "reveal_button": reveal_button, "version": VERSION,
     })
     (out / "index.html").write_text(page, encoding="utf8")

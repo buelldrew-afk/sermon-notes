@@ -90,7 +90,8 @@ A plain paragraph, with a [[blank]] in it.
 
 Optional settings at the top: `slug:` (the web address; default is the
 date), `description:` (link preview text), `background:` and `accent:` (hex
-colors, e.g. for a new series whose slides use a different palette).
+colors, e.g. for a new series whose slides use a different palette), and
+`look: christmas` (the red-and-gold Christmas slide design).
 
 ## Folder map
 

@@ -265,6 +265,30 @@ footer.site a { color: var(--muted); }
 .list .t { font-family: var(--serif); font-size: 19px; }
 .list .m { font-size: 13.5px; color: var(--muted); }
 
+/* ---------- Christmas look (look: christmas) ----------
+   Matches the Christmas slides: night green into deep red, cream, gold, red numerals. */
+body.christmas {
+  --bg-2: #2a1a17; --accent: #dcb674; --muted: #c6bcae; --berry: #e4696d;
+  --line: rgba(243, 233, 210, 0.15);
+  background:
+    radial-gradient(90% 520px at 100% 900px, rgba(112,28,32,.34), transparent 70%),
+    radial-gradient(90% 620px at 0% 2600px, rgba(112,28,32,.24), transparent 70%),
+    var(--bg);
+}
+.christmas .hero { min-height: min(78vh, 640px); }
+.christmas .hero-img { object-position: 73% top; }
+.christmas .hero::before { background: linear-gradient(180deg, rgba(12,23,18,.35) 0%, rgba(12,23,18,0) 22%, rgba(12,23,18,.25) 55%, rgba(12,23,18,.85) 78%, var(--bg) 100%); }
+.christmas .title { font-size: calc(clamp(36px, 10.5vw, 56px) * var(--scale)); line-height: 1.12; }
+.christmas .meta .ref { font-family: var(--serif); font-style: italic; color: var(--accent); }
+.christmas .reading { background: linear-gradient(180deg, rgba(92,30,32,.34), rgba(42,26,23,.18)); }
+.christmas .num, .christmas li::marker { color: var(--berry); }
+.christmas .quote { border-left: 0; padding: 0 0 0 34px; position: relative; }
+.christmas .quote::before { content: "\201C"; position: absolute; left: -2px; top: -10px; font: 700 52px/1 var(--serif); color: var(--berry); }
+.christmas .quote em { color: var(--accent); }
+.christmas .quote cite { text-align: right; }
+.christmas .gallery button { border: 1px solid rgba(220,182,116,.45); box-sizing: border-box; }
+.christmas .toolbar { background: rgba(18, 24, 19, .88); }
+
 @media (min-width: 760px) {
   .hero { padding: 28px 48px 48px; min-height: 560px; }
   .brand { left: 40px; right: 40px; top: 24px; }
